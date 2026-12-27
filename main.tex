@@ -1,0 +1,635 @@
+% Self-contained source. Save as curves.tex and run pdfLaTeX twice.
+% No external bibliography, data files or computational certificates are needed.
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,hmargin=29mm,vmargin=27mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rational plane curves with many ordinary real multiple points},
+  pdfsubject={Counterexamples to a conjecture of Dimca, Harbourne and Sticlaru}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Gm}{\CC^\times}
+\newcommand{\T}{\mathbb T}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\A}{\mathcal A}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Span}{span}
+\renewcommand{\theenumi}{\roman{enumi}}
+\renewcommand{\labelenumi}{\textup{(\theenumi)}}
+\raggedbottom
+\allowdisplaybreaks[2]
+
+\title[Ordinary real multiple points on rational plane curves]{Rational plane curves with many\\ ordinary real multiple points}
+\author{Zixuan Ye \and GPT-6.3 Astra}
+\date{December 2026}
+\subjclass[2020]{Primary 14H50, 14H20.\quad Secondary 14P25, 14C20}
+\keywords{Rational plane curve, ordinary multiple point, real branch, Harbourne constant}
+
+\begin{document}
+\begin{abstract}
+For each fixed integer $h\geq 3$ we construct real rational plane curves
+of arbitrarily large degree $d$ with only nodes and ordinary $h$-fold
+points over $\CC$. All the $h$-fold points have $h$ real branches,
+and their number is asymptotic to
+$d\log d/(2h^2\log\log d)$ along the constructed sequence.
+For $h=3$ this disproves the positivity conjecture for $\sigma_2$
+of Dimca, Harbourne and Sticlaru even for curves with only nodes and
+ordinary triple points. The construction identifies orbits in different
+fibers of a cyclic covering and separates their tangent directions
+before projecting to the plane. We also give a direct polynomial
+counterexample of degree $26180$ if other singularities are allowed.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $C\subset\PP^2_{\CC}$ be a reduced irreducible singular curve of
+degree $d$. Write $m_1,\ldots,m_r$ for its multiplicities at all proper
+and infinitely near singular points. Thus we blow up singular points
+of the successive strict transforms until the strict transform is smooth,
+recording the multiplicity at each center. Following Dimca, Harbourne
+and Sticlaru~\cite{DHS}, set
+\begin{equation}\label{eq:H}
+ H(C)=\frac{d^2-\sum_{j=1}^r m_j^2}{r},
+ \qquad
+ \sigma_2(C)=d^2-\sum_{j=1}^r(m_j^2-2)=r\bigl(H(C)+2\bigr).
+\end{equation}
+The numerator of $H(C)$ is the self-intersection of the final strict
+transform. Harbourne's question on the threshold $-2$
+\cite{Harbourne}, formulated in \cite[Question~1.9]{DHS}, asks
+whether $H(C)\leq-2$ is possible over $\CC$.
+Conjecture~1.14 of \cite{DHS} asserts that $\sigma_2(C)>0$ for every
+such curve. We construct curves with $\sigma_2(C)<0$.
+
+The relevant form of adjunction for a rational curve is
+\begin{equation}\label{eq:adj}
+ \sum_{j=1}^r m_j(m_j-1)=(d-1)(d-2), \qquad
+ \sigma_2(C)=3d-2-\sum_{j=1}^r(m_j-2).
+\end{equation}
+These identities are the rational case of \cite[Theorem~1.16 and
+Corollary~1.21]{DHS}. Indeed, at a blowup $\pi$ with exceptional
+curve $E$, the strict transform of a curve $B$ of multiplicity $m$
+at the center has class $\pi^*B-mE$, and the canonical class changes
+from $K$ to $\pi^*K+E$. Since $E^2=-1$ and pullbacks are orthogonal
+to $E$, adjunction gives a drop of $m(m-1)/2$ in arithmetic genus
+\cite[Chapter~V, \S\S 1, 3]{Hartshorne}. The genus starts at
+$(d-1)(d-2)/2$ and ends at zero. Substitution in \eqref{eq:H}
+gives the second identity.
+
+\begin{definition}
+An \emph{ordinary $h$-fold point} has $h$ smooth local branches
+with pairwise distinct tangent lines. For a real curve we call such
+a point \emph{totally real} if the point and each individual branch
+are defined over $\RR$. Write $N_j(C)$ for the number of ordinary
+$j$-fold points over $\CC$, with $N_2(C)$ counting nodes.
+\end{definition}
+
+One blowup separates the branches of an ordinary point. In particular,
+if a rational curve has only nodes and ordinary triple points, then
+$\sigma_2(C)=3d-2-N_3(C)$. Dimca, Harbourne and Sticlaru
+\cite[Remark~1.24 and the discussion following it]{DHS} singled out
+this case as a possible source of counterexamples. Our construction
+gives an unbounded ratio $N_3(C)/d$ in this class.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $h\geq3$ there is a sequence of geometrically
+integral plane curves $C$ defined over $\RR$, with normalization
+$\PP^1_{\RR}$ and degrees $d$ tending to infinity, such that
+\begin{enumerate}
+\item every singularity of $C_{\CC}$ is a node or an ordinary
+$h$-fold point,
+\item all the $h$-fold points are totally real, and
+\item along the sequence,
+\begin{equation}\label{eq:main}
+ N_h(C)\sim \frac{1}{2h^2}\,\frac{d\log d}{\log\log d}.
+\end{equation}
+\end{enumerate}
+There is no reality requirement on the nodes.
+\end{theorem}
+
+\begin{corollary}\label{cor:sigma}
+For each $h\geq3$, the curves of Theorem~\ref{thm:main} satisfy
+\[
+ \frac{\sigma_2(C)}{d}\longrightarrow-\infty,\qquad
+ H(C)=-2-\left(\frac{h-2}{h^2}+o(1)\right)
+                \frac{\log d}{d\log\log d}.
+\]
+In particular, Conjecture~1.14 of \cite{DHS} fails already for
+$h=3$, and Question~1.9 of \cite{DHS} has an affirmative answer.
+\end{corollary}
+\begin{proof}
+By \eqref{eq:adj},
+\[
+ \sigma_2(C)=3d-2-(h-2)N_h(C),\qquad
+ r=\binom{d-1}{2}-\left(\binom h2-1\right)N_h(C).
+\]
+Now $r\sim d^2/2$ by \eqref{eq:main}. Apply \eqref{eq:H}.
+\end{proof}
+
+Orevkov~\cite[Proposition~1(a)]{Orevkov} constructed a rational
+decic with twelve ordinary triple points, disproving
+\cite[Conjecture~1.6]{DHS}. Those points exhaust the arithmetic
+genus of the decic and give $\sigma_2=16$. In our examples the nodes
+account for almost all of the arithmetic genus. Each node contributes
+zero to the last sum in \eqref{eq:adj}, so even a vanishing proportion
+of higher multiple points can force $\sigma_2<0$. The blowup surfaces
+vary with $C$. This leaves open the classical bounded negativity
+conjecture on a fixed smooth complex projective surface.
+
+\subsection*{Construction}
+Section~\ref{sec:short} gives a separate counterexample using four
+coprime integers. The map $t\mapsto t^D$ has fibers that decompose
+as products of sets of roots. On each of four fibers a second
+coordinate forgets one factor, while its derivative recovers that
+factor. To keep the multiplicity equal to a fixed $h$, we instead
+identify orbits of size $h$ in one factor at a time.
+The main issue is to preserve these identifications while making
+the parametrization unramified, including at zero and infinity.
+Sections~\ref{sec:arithmetic} and~\ref{sec:space} do this by arranging
+two consecutive exponents at each end of a Laurent linear system.
+Section~\ref{sec:plane} projects the resulting curve to the plane
+and controls all additional singularities. Section~\ref{sec:count}
+gives the asymptotics.
+
+\section{A direct counterexample with four factors}\label{sec:short}
+
+\begin{proposition}\label{prop:short}
+Set $(a_1,a_2,a_3,a_4)=(9,11,14,17)$ and $D=\prod_i a_i=23562$.
+The projective closure of the image of
+\begin{equation}\label{eq:short}
+ X=t^D,\qquad Y=\sum_{i=1}^4 10^{4(i-1)}(X-i)t^{D/a_i}
+\end{equation}
+is an integral rational plane curve of degree $26180$ with
+$\sigma_2(C)\leq-52$.
+\end{proposition}
+
+\begin{proof}
+For $c\ne0$, the $D$ points of $X=c$ are in bijection with the tuples
+\[
+ (u_1,u_2,u_3,u_4),\qquad u_i=t^{D/a_i},\qquad u_i^{a_i}=c.
+\]
+Indeed, starting with one $D$-th root of $c$, multiplying it by
+$\exp(2\pi\mathrm{i}j/D)$ multiplies $u_i$ by
+$\exp(2\pi\mathrm{i}j/a_i)$. The assertion follows from the Chinese
+remainder theorem.
+
+Fix $c\in\{1,2,3,4,5\}$. For $i\ne c$, two different values of
+$(c-i)u_i$ have distance at least
+\[
+ 2|c-i|c^{1/a_i}\sin(\pi/a_i)\geq 4/a_i\geq4/17
+\]
+and at most $40$, using $\sin x\geq 2x/\pi$ on $[0,\pi/2]$.
+If two tuples differ in some coordinate with $i\ne c$, take the
+largest such $i$. After division by $10^{4(i-1)}$, all lower terms
+in the difference of the two $Y$-values have total modulus at most
+$40/(10^4-1)<4/17$. Thus equality of the $Y$-values is equivalent to equality
+of all the coordinates with $i\ne c$.
+
+In particular all $Y$-values above $5$ are distinct. For each
+$\zeta^D=1$ with $\zeta\ne1$, the polynomial $Y(\zeta t)-Y(t)$
+is therefore nonzero. Its zeros form a finite set, and taking the
+union over $\zeta$ proves generic injectivity. Homogenizing
+$[1:X:Y]$ to degree $D+D/9$ gives a morphism from $\PP^1$,
+since the term of highest degree in $Y$ has coefficient one. The morphism
+is birational onto its image in characteristic zero and is its
+normalization. Pulling back a general line gives $d=D+D/9=26180$.
+
+On $X=i$ there are exactly $D/a_i$ image points with $a_i$
+preimages each. No branch there comes from infinity. Since
+$X'(t)\ne0$ on the fiber, each branch is smooth with local parameter
+$X-i$. We have $du_j/dX=u_j/(a_jX)$, so the terms of $dY/dX$
+with $j\ne i$ agree on all branches at a given point. The remaining
+term is $10^{4(i-1)}u_i$, with distinct values. All these points
+are ordinary. Every other term $m_j-2$ in \eqref{eq:adj} is
+nonnegative, including those over infinity. Hence
+\[
+ \sigma_2(C)\leq 3\cdot26180-2-
+     \sum_{i=1}^4\frac{D}{a_i}(a_i-2)
+ =78538-78590=-52. \qedhere
+\]
+\end{proof}
+
+\section{Short exponents and separation of orbits}\label{sec:arithmetic}
+
+Fix $h\geq3$ and an integer $k\geq2$. Put $B=10k$, and let
+$p_1,\ldots,p_k$ be distinct primes such that
+\begin{equation}\label{eq:primes}
+ p_i>B^h,\qquad p_i\equiv1\pmod h,\qquad D=\prod_{i=1}^k p_i.
+\end{equation}
+For a prime $p$, let $\mu_p\subset\Gm$ denote the group of $p$-th
+roots of unity. We use the action of a subgroup $G\subset\FF_p^\times$
+on $\mu_p$ by exponentiation. If $|G|=h$, then $1$ is fixed and
+every other orbit has size $h$.
+
+\begin{lemma}\label{lem:period}
+Suppose $p>B^h$ and $G\subset\FF_p^\times$ has order $h$.
+There are $h$ distinct nonzero integers $b_1,\dots,b_h$ reducing to
+a single coset of $G$ in $\FF_p^\times$, with
+\[
+ |b_j|<p/B,\qquad \max_j b_j>0.
+\]
+Moreover, for $H(z)=\sum_{j=1}^h z^{b_j}$ and $z,z'\in\mu_p$,
+\[
+ H(z)=H(z')\quad\Longleftrightarrow\quad z'=z^g
+                         \text{ for some }g\in G.
+\]
+\end{lemma}
+\begin{proof}
+Write $G=\{g_1,\ldots,g_h\}$ and let $[a]_p$ denote the representative
+in $\{0,\ldots,p-1\}$. Distribute the $p$ vectors
+\[
+ p^{-1}\bigl([wg_1]_p,\ldots,[wg_h]_p\bigr),
+ \qquad w\in\FF_p,
+\]
+among the $B^h$ half-open cubes of side $1/B$ partitioning $[0,1)^h$.
+Subtract two distinct vectors in the same cube and multiply by $p$.
+The coordinates have the required bounds and reduce to a nonzero
+multiple of the $g_j$. Reverse the subtraction if necessary.
+
+The sum $H$ is constant on each orbit. For the converse, fix a
+primitive $p$-th root $\zeta$ and write $z=\zeta^a$, $z'=\zeta^{a'}$.
+Equality of the sums implies that
+\[
+ R(T)=\sum_{j=1}^h T^{[ab_j]_p}
+             -\sum_{j=1}^h T^{[a'b_j]_p}
+\]
+vanishes at $\zeta$. Its degree is at most $p-1$, so $R$ is a
+constant multiple of $1+T+\cdots+T^{p-1}$, the minimal polynomial
+of $\zeta$ over $\mathbb Q$ by Eisenstein's criterion after
+translation by $1$. Since $R(1)=0$, we have $R=0$. Thus the two
+multisets of residues agree. If one of $a,a'$ is zero, both are.
+Otherwise equality of the two scaled cosets gives $a'/a\in G$.
+\end{proof}
+
+For each $i$ take the subgroup $G_i$ of order $h$ in the cyclic
+group $\FF_{p_i}^\times$. Use Lemma~\ref{lem:period} to choose
+$b_{ij}$, and put
+\[
+ H_i(z)=\sum_{j=1}^h z^{b_{ij}},\qquad r_i=\max_j b_{ij}.
+\]
+These sums of roots of unity serve two purposes. They separate the
+orbits on the selected fibers, and their exponents occupy short
+intervals. The next lemma uses the latter fact to obtain a section
+of prescribed highest exponent.
+
+\begin{lemma}\label{lem:arithmetic}
+There is an even integer $m$ with $2D<m<4D$ and $\gcd(m,D)=1$
+such that, on setting
+\begin{equation}\label{eq:ML}
+ M=mD,\qquad L=M/2+D,\qquad R=\sum_{i=1}^k (M/p_i)r_i,
+\end{equation}
+one has $0<R<M/10$ and $L-1-R=qD$ for an integer $q\geq0$.
+\end{lemma}
+\begin{proof}
+Prescribe
+\[
+ m(D/p_i)r_i\equiv-1\pmod{p_i}\qquad (1\leq i\leq k).
+\]
+Each coefficient of $m$ is invertible modulo $p_i$. These conditions,
+together with evenness, specify one class modulo $2D$ because $D$
+is odd. The class is prime to $D$, so it has a representative in
+the indicated open interval. In $R$ every summand except the
+$i$-th is divisible by $p_i$. Hence $R\equiv-1\pmod D$.
+The bound $R<kM/B=M/10$ follows from the exponent bounds. Since
+$D\mid L$ by evenness of $m$ and $L-1>M/10$, the assertion follows.
+\end{proof}
+
+\section{An unramified map with prescribed fibers}\label{sec:space}
+
+Equip $\PP^1_{\CC}$ with the antiholomorphic involution
+$\tau(t)=1/\overline t$, interchanging $0$ and $\infty$.
+Its fixed locus is the unit circle $\T$. This real form is
+$\PP^1_{\RR}$, as is seen from the change of coordinates
+$t=(s-\mathrm{i})/(s+\mathrm{i})$ for the usual conjugation on $s$.
+For a Laurent polynomial $f$, write
+$f^*(t)=\overline{f(1/\overline t)}$.
+
+Choose pairwise distinct $c_1,\ldots,c_k\in\T$ and $\gamma_i\in\T$
+with $\gamma_i^{p_i}=c_i$. Use the integers in
+Lemma~\ref{lem:arithmetic} and define on $\Gm$
+\begin{equation}\label{eq:vars}
+ v=t^D,\qquad X=v^m=t^M,\qquad
+ u_i=t^{D/p_i},\qquad z_i=u_i^m/\gamma_i.
+\end{equation}
+Thus $u_i^{p_i}=v$ and $z_i^{p_i}=X/c_i$. Put
+\begin{equation}\label{eq:sections}
+ E_i=H_i(z_i),\qquad
+ W_i=(X-c_i)t^{-M/2}u_i,\qquad
+ U=t^{qD}\prod_{i=1}^k E_i .
+\end{equation}
+Let $V$ be the complex span of the following Laurent polynomials
+and their stars.
+\begin{equation}\label{eq:V}
+ 1,\ v,\ v^2,\ v^3,\ t^L,\ U,\ E_i,\ W_i\quad(1\leq i\leq k).
+\end{equation}
+In particular $t^{-L}$ belongs to $V$. The four powers of $v$
+will allow us to check the projection conditions using only cubic
+polynomials.
+
+\begin{proposition}\label{prop:space}
+The system $V$ defines a real morphism
+$\phi:\PP^1\longrightarrow\PP(V^\vee)$ with
+$\phi^*\OO(1)\simeq\OO_{\PP^1}(2L)$.
+Its differential is everywhere nonzero. Apart from singleton
+fibers, it has precisely
+\begin{equation}\label{eq:number}
+ N=\sum_{i=1}^k \frac{M}{p_i}\,\frac{p_i-1}{h}
+\end{equation}
+fibers, each consisting of $h$ distinct points of $\T$. At any
+one of these fibers the $h$ tangent lines in the target are
+pairwise distinct.
+\end{proposition}
+
+\begin{proof}
+\emph{Degree and real structure.}
+All exponents in \eqref{eq:V} are in $[-L,L]$. Indeed $3D\leq L$,
+the exponents of $W_i$ are $\pm M/2+D/p_i$, and those of $E_i$
+have absolute value less than $M/B$. In $U$ every exponent lies in
+\[
+ \bigl(qD-M/10,\ qD+R\bigr]=\bigl(qD-M/10,\ L-1\bigr].
+\]
+The coefficient at $L-1$ is nonzero, since the unique largest
+exponent in every $E_i$ must be used to attain it. This argument
+also bounds the exponents of the starred sections by symmetry.
+
+Identify $t^a$ with the binary form $T^{L+a}S^{L-a}$ of degree
+$2L$, where $t=T/S$. There is no common zero, since $T^{2L}$
+and $S^{2L}$ both occur. Thus $V$ gives the stated morphism and
+pullback. Conjugating the coefficients and exchanging $T,S$ acts by
+star. The fixed real subspace of this antilinear involution spans
+$V$ over $\CC$, so in a fixed real basis the morphism commutes
+with $\tau$ on the source and ordinary conjugation on the target.
+
+\emph{The differential.}
+At $t=\infty$ the ratio $U/t^L$ has a simple zero by the leading
+term just computed. At zero the same holds for $U^*/t^{-L}$.
+The two images are distinct by $t^{\pm L}$, and both are disjoint
+from $\phi(\Gm)$ by the section $1$, whose binary form is $T^LS^L$.
+On $\Gm$ we use the affine chart of this section, in which
+$dv/dt=Dt^{D-1}\ne0$.
+
+\emph{The fibers.}
+On the same chart two points with equal image must have the same
+$v$. For fixed $v\ne0$ the tuples $(u_1,\ldots,u_k)$ run bijectively
+through the independent choices of roots $u_i^{p_i}=v$, by the
+Chinese remainder argument in Proposition~\ref{prop:short}.
+Both $t^{M/2}=v^{m/2}$ and $t^L=v^{m/2+1}$ are determined by $v$.
+
+If $X\notin\{c_1,\ldots,c_k\}$, the $W_i$ recover all $u_i$.
+On $X=c_i$ the $W_j$ with $j\ne i$ recover all the other
+coordinates and $W_i=0$. For each fixed choice of $v$ and of
+these other coordinates, $u_i\mapsto z_i$ bijects the $p_i$
+possible roots with $\mu_{p_i}$, since $\gcd(m,p_i)=1$.
+By Lemma~\ref{lem:period}, $E_i$ distinguishes exactly the
+$G_i$-orbits on $\mu_{p_i}$. No other section separates members
+of an orbit. For $U$ this follows from \eqref{eq:sections} and
+$t^{qD}=v^q$. For the stars it follows from $|t|=1$ on $X=c_i$,
+where $f^*(t)=\overline{f(t)}$.
+
+There are $m$ choices of $v$ over $c_i$ and $D/p_i$ choices
+of the other $u_j$ for each $v$. Each such choice gives
+$(p_i-1)/h$ nonsingleton orbits. This proves \eqref{eq:number}
+and shows that $\phi$ is generically one-to-one.
+
+\emph{Tangents at the identified points.}
+The function $X=v^m$ is regular on the affine target chart and
+has nonzero derivative along each branch. Normalize each tangent
+vector by $dX=1$. At a point over $X=c_i$ we have
+\[
+ \frac{dW_i}{dX}=t^{-M/2}u_i=v^{-m/2}u_i.
+\]
+These values are pairwise distinct within each identified orbit,
+so the normalized vectors, and hence the tangent lines, are distinct.
+\end{proof}
+
+\section{Projection to the plane}\label{sec:plane}
+
+Let $\Gamma=\phi(\PP^1)$ and let $Z\subset\Gamma$ be the finite set
+of images of the nonsingleton fibers in Proposition~\ref{prop:space},
+together with $\phi(0)$ and $\phi(\infty)$. We first keep all points
+of $Z$ separate from the rest of the image. Away from $Z$ we can
+also rule out any new identification within a single $v$-fiber.
+This reduces the study of new coincidences to points with distinct
+$v$-values. The argument below verifies the needed special case of
+the trisecant principle directly. For the classical trisecant lemma
+and generalizations see \cite{KKT}.
+
+\begin{lemma}\label{lem:jets}
+Let $t_1,\ldots,t_s\in\Gm$ have pairwise distinct values of $v$.
+At each $t_j$ take the evaluation functional on $V$ and optionally
+also the derivative functional $f\mapsto f'(t_j)$. If the number
+of functionals is at most four, they are linearly independent.
+\end{lemma}
+\begin{proof}
+Restrict to $\Span_{\CC}\{1,v,v^2,v^3\}$. Write $e_j=2$ if we take
+the derivative at $t_j$ and $e_j=1$ otherwise. A polynomial $P(v)$
+of degree at most three belongs to the common kernel precisely when
+it is divisible by $\prod_j(v-v(t_j))^{e_j}$, since $v'(t_j)\ne0$.
+The kernel has dimension $4-\sum_j e_j$.
+\end{proof}
+
+\begin{proposition}\label{prop:projection}
+There is a nonempty Zariski open set of triples of sections of $V$ giving
+plane maps birational onto their images that preserve the $N$
+specified fibers as ordinary $h$-fold points and have only ordinary
+nodes as additional singularities. The triples may be chosen real.
+The resulting plane curves have degree $2L$.
+\end{proposition}
+
+\begin{proof}
+Write $W=V^\vee$ and $\A=\Hom_{\CC}(W,\CC^3)$. A triple of sections
+corresponds to a linear map $A\in\A$. A point of the source is
+represented by a nonzero local lift $w(t)\in W$ of $\phi(t)$.
+In the chart of the section $1$ we use $w(t)(f)=f(t)$.
+The two-dimensional space $\Span\{w(t),w'(t)\}$ represents the
+projective tangent line of this branch, independently of the lift
+or local parameter.
+
+We give the incidence counts over $\CC$. For a fixed subspace of
+$W$, restriction from $\A$ to linear maps on the subspace is
+surjective. On a $b$-dimensional subspace the condition of rank at
+most $a$ has codimension $(3-a)(b-a)$ for $a\leq\min(3,b)$.
+Indeed, a map of rank $a$ is determined by an $a$-dimensional image,
+with $a(3-a)$ parameters, and a surjection onto it, with $ab$
+parameters. The locus of smaller rank has smaller dimension. For the
+conditions below, the subspaces vary algebraically on locally closed
+parameter sets. On a chart where a fixed maximal minor of a chosen
+frame is invertible, the frame can be completed to a basis by
+coordinate vectors. In this basis the conditions concern just the
+specified columns of $A$. Thus a condition of codimension $c$
+with at most $s$ parameters gives an incidence of dimension at most
+$\dim\A+s-c$. When $s<c$, the closure of its image in $\A$ is
+proper. We will use only finitely many such exclusions.
+
+\smallskip
+\noindent\emph{Base points and tangent directions.}
+The condition $Aw(t)=0$ has codimension three for fixed $t$.
+Rank at most one on the tangent space $\Span\{w(t),w'(t)\}$
+has codimension two. As $t$ varies in one dimension both conditions
+are avoided by general $A$. Thus the plane map is defined everywhere
+and has nonzero differential. For any two branches in a specified
+fiber, their tangent lines span a projective plane by
+Proposition~\ref{prop:space}. Requiring rank three on its
+three-dimensional vector space preserves the two directions.
+There are only finitely many such pairs.
+
+\smallskip
+\noindent\emph{Pairs.}
+Two distinct points of $\Gamma$ have independent lifts. Their
+coincidence after projection imposes rank at most one on their span,
+of codimension two. The family of pairs with one member in $Z$ has
+dimension at most one. So does the family outside $Z$ with the same
+$v$-value, since $t\mapsto v(t)$ is finite on $\Gm$. No such pair
+is identified by general $A$. In particular the parameter $0$ is the unique preimage
+of its plane image.
+
+\smallskip
+\noindent\emph{Triples.}
+If three distinct points of $\Gamma$ project to one point, they
+must now lie outside $Z$ and have three distinct $v$-values.
+Their three lifts are independent by Lemma~\ref{lem:jets}.
+Rank at most one on their span has codimension four, while the
+triple varies in at most three dimensions. Hence no such triple
+occurs.
+
+\smallskip
+\noindent\emph{Transversality.}
+For any remaining pair with parameters $t_1,t_2$,
+Lemma~\ref{lem:jets} gives four independent vectors
+$w(t_1),w(t_2),w'(t_1),w'(t_2)$. The images of the first two
+vectors being proportional and nonzero imposes codimension two.
+Conditionally on these images, the two derivative images vary
+freely modulo the common line in $\CC^3$. The resulting two vectors
+in the two-dimensional quotient are dependent in codimension one,
+by the determinant equation. This would be necessary for the two
+projected tangent lines to agree. The total codimension is three,
+greater than the dimension of the family of pairs.
+
+\smallskip
+There is a common nonempty open set of choices since $\A$ is
+irreducible. In real bases the real matrices are Zariski dense
+in $\A$, so one may take $A$ real. For such a choice, factor the plane map through the
+normalization of its reduced image. The first map in this factorization
+is a finite surjective morphism of smooth projective curves. The
+fiber of this first map through $0$ consists only of $0$, and the
+ramification index there is one since the composite has nonzero
+differential. The degree, equal to the sum of the ramification
+indices in this fiber over $\CC$, is therefore one
+\cite[Chapter~IV, \S 2]{Hartshorne}. This proves birationality,
+and the plane map is the normalization map.
+In particular the normalization over $\RR$ is the chosen real form
+of $\PP^1$, isomorphic to $\PP^1_{\RR}$. Over $\CC$ each preimage
+corresponds to one branch, which is smooth by the
+nonvanishing differential. Consequently a singleton fiber gives a
+smooth point, every new double fiber gives a node, and each original
+$h$-element fiber gives an ordinary $h$-fold point with no further
+branches. All preimages in the latter fibers are real, so conjugation
+fixes each branch. Finally the plane linear system has no base point
+and pulls a line back to a divisor of degree $2L$. Birationality
+gives the same degree for the image.
+\end{proof}
+
+\section{Counting the multiple points}\label{sec:count}
+
+Combining Propositions~\ref{prop:space} and~\ref{prop:projection},
+for any choice of primes in \eqref{eq:primes} we have
+\begin{equation}\label{eq:ratio}
+ d=(m+2)D,\qquad
+ N_h(C)=\frac{mD}{h}\sum_{i=1}^k\left(1-\frac1{p_i}\right),
+ \qquad
+ \frac{N_h(C)}{d}
+ =\frac{\sum_{i=1}^k(1-1/p_i)}{h(1+2/m)}.
+\end{equation}
+This formula already gives a finite construction with $h=3$ and
+$\sigma_2<0$. Take $k=10$ and ten distinct primes $p_i>10^6$
+congruent to $1$ modulo $3$. Such primes exist by Dirichlet's theorem.
+As $m>2D>2\cdot10^6$, we obtain
+\[
+ \frac{N_3(C)}{d}>
+ \frac{10(1-10^{-6})}{3(1+10^{-6})}>3.
+\]
+Thus $\sigma_2(C)=3d-2-N_3(C)<-2$. Only the sharper asymptotic
+in Theorem~\ref{thm:main} needs a quantitative result on primes.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Keep $h$ fixed and let $k\to\infty$. Set $x=(10k)^h$.
+By the prime number theorem in arithmetic progressions for the
+fixed modulus $h$ \cite{Davenport}, the number of primes
+$p\in(x,2x]$ with $p\equiv1\pmod h$ is asymptotic to
+$x/(\varphi(h)\log x)$, where $\varphi$ is Euler's totient.
+This exceeds $k$ for all sufficiently large $k$. Take any $k$
+of these primes. The preceding construction gives the two assertions
+about the singularities and their reality. Moreover,
+\[
+ \log D=k\log x+O(k)=hk\log k+O_h(k).
+\]
+Since $2D<m<4D$ and $\sum_i p_i^{-1}\le k/x$, formula \eqref{eq:ratio} yields
+\[
+ \log d=2\log D+O(1)\sim 2hk\log k,\qquad
+ \log\log d\sim\log k,\qquad \frac{N_h(C)}d\sim\frac{k}{h}.
+\]
+Eliminating $k$ gives \eqref{eq:main}.
+\end{proof}
+
+\begin{remark}
+The coefficient in \eqref{eq:main} describes the choice of primes
+in this proof. No optimality is asserted. In particular the
+construction gives a lower bound along a sequence of degrees and
+does not prescribe curves for every sufficiently large degree.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{Davenport}
+H.~Davenport,
+\emph{Multiplicative Number Theory}, 3rd ed.,
+revised by H.~L. Montgomery, Graduate Texts in Mathematics \textbf{74},
+Springer-Verlag, New York, 2000.
+
+\bibitem{DHS}
+A.~Dimca, B.~Harbourne and G.~Sticlaru,
+\emph{On the bounded negativity conjecture and singular plane curves},
+Mosc. Math. J. \textbf{22} (2022), no.~3, 427--450.
+\href{https://doi.org/10.17323/1609-4514-2022-22-3-427-450}{DOI: 10.17323/1609-4514-2022-22-3-427-450}.
+Numbering as in \href{https://arxiv.org/abs/2101.07187v3}{arXiv:2101.07187v3}.
+
+\bibitem{Harbourne}
+B.~Harbourne,
+\emph{Algebraic geometry, commutative algebra and combinatorics:
+interactions and open problems}, in \emph{Commutative Algebra:
+Expository Papers Dedicated to David Eisenbud on the Occasion of
+his 75th Birthday} (I.~Peeva, ed.), Springer, Cham, 2021, 445--473.
+\href{https://doi.org/10.1007/978-3-030-89694-2_14}{DOI: 10.1007/978-3-030-89694-2\_14}.
+
+\bibitem{Hartshorne}
+R.~Hartshorne,
+\emph{Algebraic Geometry}, Graduate Texts in Mathematics \textbf{52},
+Springer-Verlag, New York, 1977.
+
+\bibitem{KKT}
+J.~Y.~Kaminski, A.~Kanel-Belov and M.~Teicher,
+\emph{Trisecant lemma for nonequidimensional varieties},
+J. Math. Sci. (N.Y.) \textbf{149} (2008), no.~2, 1087--1097.
+\href{https://doi.org/10.1007/s10958-008-0047-7}{DOI: 10.1007/s10958-008-0047-7}.
+
+\bibitem{Orevkov}
+S.~Yu.~Orevkov,
+\emph{On curves of degree $10$ with $12$ triple points},
+Mosc. Math. J. \textbf{26} (2026), no.~1, 87--96.
+\href{https://arxiv.org/abs/2601.07809v3}{arXiv:2601.07809v3}.
+
+\end{thebibliography}
+\end{document}
